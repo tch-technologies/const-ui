@@ -9,7 +9,9 @@ import { MobileNav } from '@/components/mobile-nav'
 import { CommandMenu } from '@/components/command-menu'
 
 export function SiteHeader() {
-  const { setTheme, theme } = useTheme()
+  // resolvedTheme is "light" or "dark" even while the setting is "system", so
+  // the first click always flips what the visitor actually sees.
+  const { setTheme, resolvedTheme } = useTheme()
 
   return (
     <header className="site-header">
@@ -32,7 +34,7 @@ export function SiteHeader() {
             variant="ghost"
             size="icon"
             className="theme-toggle h-9 w-9"
-            onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+            onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
             aria-label="Toggle theme"
           >
             <Sun className="theme-icon-sun" />

@@ -1,6 +1,10 @@
 ﻿@import "tailwindcss";
 @import "@const-ui/react/dist/index.css";
 
+/* Make `dark:` utilities follow the theme toggle (the `dark` class next-themes
+   puts on <html>) instead of Tailwind v4's default OS media query. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* =============================================================
    IMPORTANT: Use @theme with static-safe values only. For dynamic dark-mode
    colors, we set them directly in CSS (body, etc.) using hsl(var(--xxx))
