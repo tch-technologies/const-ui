@@ -11,8 +11,8 @@ export default function Home() {
           href="/docs"
           className="inline-flex items-center rounded-lg bg-muted px-3 py-1 text-sm font-medium"
         >
-          ?? <div className="mx-2 h-4 w-[1px] bg-border" />
-          Introducing TheCodingHQs UI
+          🎉 <div className="mx-2 h-4 w-[1px] bg-border" />
+          Introducing const-ui
           <ArrowRight className="ml-1 h-4 w-4" />
         </Link>
         <h1 className="text-center text-3xl font-bold leading-tight tracking-tighter md:text-6xl lg:leading-[1.1]">
@@ -26,7 +26,11 @@ export default function Home() {
           <Link href="/docs">
             <Button>Get Started</Button>
           </Link>
-          <Link target="_blank" rel="noreferrer" href="https://github.com/thecodinghqs/ui">
+          <Link
+            target="_blank"
+            rel="noreferrer"
+            href="https://github.com/tch-technologies/const-ui"
+          >
             <Button variant="outline">GitHub</Button>
           </Link>
         </div>

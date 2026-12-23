@@ -24,7 +24,7 @@ export function MobileNav() {
 
   return (
     <>
-      {/* Hamburger ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â hidden on desktop via .mobile-hamburger CSS class */}
+      {/* Hamburger — hidden on desktop via .mobile-hamburger CSS class */}
       <div className="mobile-hamburger">
         <Button
           variant="ghost"
@@ -60,8 +60,8 @@ export function MobileNav() {
       >
         <div className="mobile-sheet-header">
           <Link href="/" className="site-logo" onClick={() => setOpen(false)}>
-            <span className="site-logo-icon">TC</span>
-            <span style={{ fontWeight: 600 }}>TheCodingHQs UI</span>
+            <span className="site-logo-icon">C</span>
+            <span style={{ fontWeight: 600 }}>const-ui</span>
           </Link>
           <Button
             variant="ghost"

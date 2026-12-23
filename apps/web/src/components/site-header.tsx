@@ -18,7 +18,11 @@ export function SiteHeader() {
         <MainNav />
         <div className="site-header-actions">
           <CommandMenu />
-          <Link href="https://github.com/thecodinghqs/ui" target="_blank" rel="noreferrer">
+          <Link
+            href="https://github.com/tch-technologies/const-ui"
+            target="_blank"
+            rel="noreferrer"
+          >
             <Button variant="ghost" size="icon" className="h-9 w-9">
               <Github className="h-4 w-4" />
               <span className="sr-only">GitHub</span>

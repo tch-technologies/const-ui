@@ -1,21 +1,21 @@
-import type { Metadata } from "next"
-import { Inter } from "next/font/google"
-import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { SiteHeader } from "@/components/site-header"
+import type { Metadata } from 'next'
+import { Inter } from 'next/font/google'
+import './globals.css'
+import { ThemeProvider } from '@/components/theme-provider'
+import { SiteHeader } from '@/components/site-header'
 
-const inter = Inter({ subsets: ["latin"] })
+const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
   title: {
-    default: "TheCodingHQs UI",
-    template: "%s | TheCodingHQs UI",
+    default: 'const-ui',
+    template: '%s | const-ui',
   },
-  description: "A beautiful, accessible, and performant React UI component library.",
+  description: 'A beautiful, accessible, and performant React UI component library.',
   openGraph: {
-    title: "TheCodingHQs UI",
-    description: "A beautiful, accessible, and performant React UI component library.",
-    type: "website",
+    title: 'const-ui',
+    description: 'A beautiful, accessible, and performant React UI component library.',
+    type: 'website',
   },
 }
 

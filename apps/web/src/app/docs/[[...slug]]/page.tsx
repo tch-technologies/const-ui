@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
   const doc = getDocBySlug(slugPath)
   if (!doc) return {}
   return {
-    title: `${doc.meta.title} | Const UI`,
+    // the root layout's title template adds " | const-ui"
+    title: doc.meta.title,
     description: doc.meta.description ?? '',
   }
 }
