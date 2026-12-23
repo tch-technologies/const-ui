@@ -9,7 +9,8 @@ import type { Options as PrettyCodeOptions } from 'rehype-pretty-code'
 export async function generateStaticParams() {
   const slugs = getDocSlugs()
   return slugs.map((slug) => ({
-    slug: slug.split('/'),
+    // content/docs/index.mdx is the /docs landing page itself, not /docs/index
+    slug: slug === 'index' ? [] : slug.split('/'),
   }))
 }
 
