@@ -15,7 +15,7 @@ The active tab and its panel share one surface, `--tab-curved-bg`. In dark mode 
 
 ## Folder Design
 
-The `folder` variant draws overlapping file-folder tabs with a sloped edge. The active tab lifts to the front and runs into a coloured panel. White text on that panel meets WCAG AA (5.9:1) in both themes.
+The `folder` variant draws overlapping file-folder tabs. Each tab ends in an S-shaped curve that casts a soft shadow onto the tab behind it, and a light sheen runs across the top. The active tab comes to the front and its curve runs into a coloured panel. White text on that panel meets WCAG AA (5.9:1) in both themes.
 
 <ComponentPreview id="tabs-folder" />
 
@@ -37,15 +37,24 @@ The `curved` and `folder` variants read these CSS variables. Override them on `:
 | `--tab-folder-bg` | Inactive folder tabs |
 | `--tab-folder-hover-bg` | Inactive folder tab on hover |
 | `--tab-folder-fg` | Text on inactive folder tabs |
+| `--tab-folder-edge` | Outline and shadow of inactive folder tabs |
+| `--tab-folder-sheen` | Strength of the top sheen on inactive tabs, `0` to `1` (not a colour) |
 | `--tab-folder-active-bg` | Active folder tab and its panel |
 | `--tab-folder-active-fg` | Text on that surface |
+| `--tab-folder-active-edge` | Outline and shadow of the active tab and panel |
+
+For example, a violet folder, or the classic paper look with a white active tab:
 
 ```css
 :root {
   --tab-folder-active-bg: 262 83% 48%;
+  --tab-folder-active-edge: 262 83% 38%;
 }
-.dark {
-  --tab-folder-active-bg: 262 83% 48%;
+
+.paper-tabs {
+  --tab-folder-active-bg: var(--card);
+  --tab-folder-active-fg: var(--card-foreground);
+  --tab-folder-active-edge: var(--tab-folder-edge);
 }
 ```
 

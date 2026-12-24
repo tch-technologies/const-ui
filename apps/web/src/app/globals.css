@@ -252,10 +252,13 @@
   background-color: hsl(var(--accent) / 0.5);
   color: hsl(var(--foreground));
 }
+/* --accent alone is nearly invisible on a white page (about 1.1:1), so the
+   active page also gets full-strength text and a bar on its left edge. */
 .sidebar-item.active {
   background-color: hsl(var(--accent));
-  color: hsl(var(--accent-foreground));
-  font-weight: 500;
+  color: hsl(var(--foreground));
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 hsl(var(--primary));
 }
 .sidebar-badge {
   font-size: 0.65rem;

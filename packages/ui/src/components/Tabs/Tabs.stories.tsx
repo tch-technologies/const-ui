@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { Home, Sparkles, Users } from 'lucide-react'
+import type { CSSProperties } from 'react'
 
 import { Tabs, TabsList, TabsTrigger, TabsContent } from './Tabs'
 
@@ -106,6 +107,39 @@ export const FolderVariant: Story = {
           <h3 className="text-xl font-bold mb-2">Flight status</h3>
           <p className="text-sm opacity-90">Live departure and arrival times.</p>
         </TabsContent>
+      </Tabs>
+    </div>
+  ),
+}
+
+/**
+ * The folder variant re-themed with CSS variables alone: a white active tab
+ * that runs into a white panel, as on classic paper folder tabs.
+ */
+export const FolderNeutral: Story = {
+  render: () => (
+    <div
+      className="w-[600px]"
+      style={
+        {
+          '--tab-folder-active-bg': 'var(--card)',
+          '--tab-folder-active-fg': 'var(--card-foreground)',
+          '--tab-folder-active-edge': 'var(--tab-folder-edge)',
+        } as CSSProperties
+      }
+    >
+      <Tabs variant="folder" defaultValue="one">
+        <TabsList>
+          <TabsTrigger value="one">One</TabsTrigger>
+          <TabsTrigger value="two">Two</TabsTrigger>
+          <TabsTrigger value="three">Three</TabsTrigger>
+          <TabsTrigger value="four">Four</TabsTrigger>
+        </TabsList>
+        {['one', 'two', 'three', 'four'].map((v) => (
+          <TabsContent key={v} value={v}>
+            <p className="text-sm">Content for tab {v}.</p>
+          </TabsContent>
+        ))}
       </Tabs>
     </div>
   ),

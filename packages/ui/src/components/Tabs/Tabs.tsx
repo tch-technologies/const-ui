@@ -41,7 +41,8 @@ const tabsListVariants = cva(
         // tab on the panel's flat edge instead of hanging past its rounded corner.
         curved:
           'w-full items-end justify-start gap-0 rounded-none bg-transparent p-0 px-[calc(var(--tab-corner-radius)+0.75rem)]',
-        folder: 'w-full items-end justify-start gap-0 rounded-none bg-transparent p-0',
+        // pr-7 leaves room for the last tab's curved edge, which hangs outside it.
+        folder: 'w-full items-end justify-start gap-0 rounded-none bg-transparent p-0 pr-7',
       },
     },
     defaultVariants: {
@@ -80,7 +81,10 @@ const tabsTriggerVariants = cva(
           'data-[state=active]:z-10 data-[state=active]:bg-[hsl(var(--tab-curved-bg))] data-[state=active]:text-[hsl(var(--tab-curved-fg))]',
         ],
         folder: [
-          'tabs-trigger-folder relative isolate -mr-5 h-14 gap-2 rounded-b-none rounded-t-xl bg-transparent py-0 pl-6 pr-10 font-semibold last:mr-0 [&_svg]:size-4 [&_svg]:shrink-0',
+          // Colours, outline and the curved edge come from .tabs-trigger-folder in
+          // index.css. Every tab after the first starts under the curved edge of
+          // the one before it, hence the wider left padding.
+          'tabs-trigger-folder relative isolate h-11 min-w-[6.5rem] gap-2 rounded-none rounded-tl-lg py-0 pl-5 pr-3 [&:not(:first-child)]:pl-11 [&_svg]:size-4 [&_svg]:shrink-0',
           'text-[hsl(var(--tab-folder-fg))] data-[state=active]:z-20 data-[state=active]:text-[hsl(var(--tab-folder-active-fg))]',
           // Raise a focused tab so its ring is not hidden under its neighbours.
           'focus-visible:z-30',
@@ -120,7 +124,7 @@ const tabsContentVariants = cva(
         curved:
           '-mt-px min-h-[100px] rounded-xl bg-[hsl(var(--tab-curved-bg))] p-8 text-[hsl(var(--tab-curved-fg))] shadow-lg',
         folder:
-          'relative z-10 -mt-px rounded-xl rounded-tl-none bg-[hsl(var(--tab-folder-active-bg))] p-8 text-[hsl(var(--tab-folder-active-fg))] shadow-[0_16px_32px_-16px_rgb(0_0_0/0.3)]',
+          'relative z-10 -mt-px rounded-xl rounded-tl-none border border-[hsl(var(--tab-folder-active-edge))] bg-[hsl(var(--tab-folder-active-bg))] p-8 text-[hsl(var(--tab-folder-active-fg))] shadow-[0_16px_32px_-16px_rgb(0_0_0/0.3)]',
       },
     },
     defaultVariants: {
