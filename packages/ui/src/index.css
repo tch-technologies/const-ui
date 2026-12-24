@@ -180,6 +180,9 @@ html [data-rmiz-btn-unzoom] {
     border-right-width: 0;
     border-bottom-width: 0;
     background-color: var(--_fill);
+    /* Measure the sheen from the outer edge, as the curve does, so their
+       shades match where they meet. */
+    background-origin: border-box;
     background-image: linear-gradient(
       to bottom,
       hsl(0 0% 100% / var(--_sheen)),
@@ -201,15 +204,18 @@ html [data-rmiz-btn-unzoom] {
   .tabs-trigger-folder::after {
     content: "";
     position: absolute;
-    top: 0;
+    /* Offsets are measured from inside the tab's 1px top border, so -1px
+       puts the curve's top level with the border's top. The curve is then
+       the tab's full 44px tall and its outline lines up with the border. */
+    top: -1px;
     bottom: 0;
     left: calc(100% - 1px); /* 1px overlap so no seam shows at the join */
     pointer-events: none;
     mask-repeat: no-repeat;
   }
 
-  /* The curve's fill starts 1px down, under the body's top border; the
-     outline stroke behind it shows in that 1px row, in line with it. */
+  /* The curve's fill starts 1px down, under the body's top border row; the
+     outline stroke behind it shows in that row, continuing the border. */
   .tabs-trigger-folder::before {
     z-index: -1;
     width: 1.75rem;
@@ -238,6 +244,12 @@ html [data-rmiz-btn-unzoom] {
     border-width: 0;
     border-top-left-radius: 0;
     background: none;
+  }
+
+  /* No border on this tab, so offsets start at its outer edge. */
+  .tabs-trigger-folder[data-state="active"]:not(:first-child)::before,
+  .tabs-trigger-folder[data-state="active"]:not(:first-child)::after {
+    top: 0;
   }
 
   .tabs-trigger-folder[data-state="active"]:not(:first-child)::before {
