@@ -5,7 +5,7 @@
 Tabs: the `curved` variant is now visible in dark mode, and there is a new `folder` variant.
 
 - `curved`: in dark mode the active tab and panel used the same colour as `--muted` and `--secondary`, so on those containers they disappeared. They now sit one step lighter. Layout and colours moved from `!important` CSS into utilities, so `className` overrides (padding, colours) work. Icons in triggers are sized automatically.
-- `folder`: overlapping file-folder tabs with S-curved edges, an outline, a top sheen and a soft shadow onto the tab behind. The active tab comes to the front and runs into a coloured panel; a middle tab rises out of it with a curve on both sides. AA contrast in both themes. Themeable through `--tab-folder-*` variables, including the outline (`--tab-folder-edge`, `--tab-folder-active-edge`) and sheen strength (`--tab-folder-sheen`).
+- `folder`: overlapping file-folder tabs with S-curved edges, an outline, a top sheen and a soft shadow onto the tab behind. Tabs keep their place and overlap when selected: the active tab changes colour and runs into a coloured panel. AA contrast in both themes. Themeable through `--tab-folder-*` variables, including the outline (`--tab-folder-edge`, `--tab-folder-active-edge`) and sheen strength (`--tab-folder-sheen`).
 - `underline`: the active indicator now sits on the list's border line instead of above it.
 
 Other fixes:

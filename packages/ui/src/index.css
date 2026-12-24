@@ -167,27 +167,40 @@ html [data-rmiz-btn-unzoom] {
      like a paper file-folder tab. ::after, behind it, draws the outline
      along the curve plus a soft shadow onto the tab behind. The ear
      starts exactly where the body ends, so no corner of the body shows.
-     Earlier tabs sit above later ones. The active tab is raised and
-     its curve runs into the panel's edge; if it is not the first tab
-     it also rises out of the panel with a mirrored curve on its left.
+
+     Tabs keep their place and their overlap when selected: each tab
+     sits above the ones after it, so the tab before the active one
+     still overlaps it. All tabs sit in front of the panel; the active
+     one only changes colour and runs into the panel, while the others
+     draw the panel's top edge along their own bottom (--_base).
      The curves are drawn for the default 2.75rem (44px) tab height.
      ══════════════════════════════════════════════════════════════ */
   .tabs-trigger-folder {
     --_fill: hsl(var(--tab-folder-bg));
     --_edge: hsl(var(--tab-folder-edge));
     --_sheen: var(--tab-folder-sheen);
+    --_base: hsl(var(--tab-folder-active-edge));
     border: 1px solid var(--_edge);
     border-right-width: 0;
     border-bottom-width: 0;
     background-color: var(--_fill);
-    /* Measure the sheen from the outer edge, as the curve does, so their
-       shades match where they meet. */
+    /* Measure from the outer edge, as the curve does, so the shades match
+       where they meet and the base line lands on the bottom row. */
     background-origin: border-box;
-    background-image: linear-gradient(
-      to bottom,
-      hsl(0 0% 100% / var(--_sheen)),
-      hsl(0 0% 100% / 0) 80%
-    );
+    background-image:
+      linear-gradient(var(--_base), var(--_base)),
+      linear-gradient(
+        to bottom,
+        hsl(0 0% 100% / var(--_sheen)),
+        hsl(0 0% 100% / 0) 80%
+      );
+    background-position:
+      0 100%,
+      0 0;
+    background-size:
+      100% 1px,
+      100% 100%;
+    background-repeat: no-repeat;
   }
 
   .tabs-trigger-folder:hover {
@@ -198,6 +211,7 @@ html [data-rmiz-btn-unzoom] {
     --_fill: hsl(var(--tab-folder-active-bg));
     --_edge: hsl(var(--tab-folder-active-edge));
     --_sheen: 0.14;
+    --_base: transparent;
   }
 
   .tabs-trigger-folder::before,
@@ -212,6 +226,7 @@ html [data-rmiz-btn-unzoom] {
     left: calc(100% - 1px); /* 1px overlap so no seam shows at the join */
     pointer-events: none;
     mask-repeat: no-repeat;
+    mask-size: 100% 100%;
   }
 
   /* The curve's fill starts 1px down, under the body's top border row; the
@@ -220,13 +235,21 @@ html [data-rmiz-btn-unzoom] {
     z-index: -1;
     width: 1.75rem;
     background-color: var(--_fill);
-    background-image: linear-gradient(
-      to bottom,
-      hsl(0 0% 100% / var(--_sheen)),
-      hsl(0 0% 100% / 0) 80%
-    );
+    background-image:
+      linear-gradient(var(--_base), var(--_base)),
+      linear-gradient(
+        to bottom,
+        hsl(0 0% 100% / var(--_sheen)),
+        hsl(0 0% 100% / 0) 80%
+      );
+    background-position:
+      0 100%,
+      0 0;
+    background-size:
+      100% 1px,
+      100% 100%;
+    background-repeat: no-repeat;
     mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2028%2044%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%201C14%201%2014%2044%2028%2044H0Z%27%2F%3E%3C%2Fsvg%3E");
-    mask-size: 100% 100%;
   }
 
   .tabs-trigger-folder::after {
@@ -234,58 +257,6 @@ html [data-rmiz-btn-unzoom] {
     width: 2.25rem;
     background-color: var(--_edge);
     mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2036%2044%27%20preserveAspectRatio%3D%27none%27%3E%3Cdefs%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%271.8%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cpath%20d%3D%27M3%204C17%204%2017%2044%2031%2044%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%274%27%20filter%3D%27url(%23s)%27%2F%3E%3Cpath%20d%3D%27M0%201C14%201%2014%2044%2028%2044%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%2F%3E%3C%2Fsvg%3E");
-    mask-size: 100% 100%;
-  }
-
-  /* A raised tab that is not first: the pseudo-elements draw the whole tab
-     (left curve, body, right curve) and the element's own border and
-     background step aside, so the outline can start after the left curve. */
-  .tabs-trigger-folder[data-state="active"]:not(:first-child) {
-    border-width: 0;
-    border-top-left-radius: 0;
-    background: none;
-  }
-
-  /* No border on this tab, so offsets start at its outer edge. */
-  .tabs-trigger-folder[data-state="active"]:not(:first-child)::before,
-  .tabs-trigger-folder[data-state="active"]:not(:first-child)::after {
-    top: 0;
-  }
-
-  .tabs-trigger-folder[data-state="active"]:not(:first-child)::before {
-    left: 0;
-    right: calc(-1.75rem + 1px);
-    width: auto;
-    mask-image:
-      url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2028%2044%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M28%201C14%201%2014%2044%200%2044H28Z%27%2F%3E%3C%2Fsvg%3E"),
-      linear-gradient(#000 0 0),
-      url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2028%2044%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%201C14%201%2014%2044%2028%2044H0Z%27%2F%3E%3C%2Fsvg%3E");
-    mask-position:
-      0 0,
-      1.75rem 1px,
-      100% 0;
-    mask-size:
-      1.75rem 100%,
-      calc(100% - 3.5rem) calc(100% - 1px),
-      1.75rem 100%;
-  }
-
-  .tabs-trigger-folder[data-state="active"]:not(:first-child)::after {
-    left: -0.5rem;
-    right: calc(-2.25rem + 1px);
-    width: auto;
-    mask-image:
-      url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2036%2044%27%20preserveAspectRatio%3D%27none%27%3E%3Cdefs%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%271.8%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cpath%20d%3D%27M33%204C19%204%2019%2044%205%2044%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%274%27%20filter%3D%27url(%23s)%27%2F%3E%3Cpath%20d%3D%27M36%201C22%201%2022%2044%208%2044%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%2F%3E%3C%2Fsvg%3E"),
-      linear-gradient(#000 0 0),
-      url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2036%2044%27%20preserveAspectRatio%3D%27none%27%3E%3Cdefs%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-50%25%27%20y%3D%27-50%25%27%20width%3D%27200%25%27%20height%3D%27200%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%271.8%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cpath%20d%3D%27M3%204C17%204%2017%2044%2031%2044%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%274%27%20filter%3D%27url(%23s)%27%2F%3E%3Cpath%20d%3D%27M0%201C14%201%2014%2044%2028%2044%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%2F%3E%3C%2Fsvg%3E");
-    mask-position:
-      0 0,
-      2.25rem 0,
-      100% 0;
-    mask-size:
-      2.25rem 100%,
-      calc(100% - 4.5rem) 1px,
-      2.25rem 100%;
   }
 
   @media (prefers-reduced-motion: no-preference) {

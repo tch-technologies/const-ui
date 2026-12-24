@@ -85,7 +85,8 @@ const tabsTriggerVariants = cva(
           // index.css. Every tab after the first starts under the curved edge of
           // the one before it, hence the wider left padding.
           'tabs-trigger-folder relative isolate h-11 min-w-[6.5rem] gap-2 rounded-none rounded-tl-lg py-0 pl-5 pr-3 [&:not(:first-child)]:pl-11 [&_svg]:size-4 [&_svg]:shrink-0',
-          'text-[hsl(var(--tab-folder-fg))] data-[state=active]:z-20 data-[state=active]:text-[hsl(var(--tab-folder-active-fg))]',
+          // The active tab is not raised: tabs keep their overlap when selected.
+          'text-[hsl(var(--tab-folder-fg))] data-[state=active]:text-[hsl(var(--tab-folder-active-fg))]',
           // Raise a focused tab so its ring is not hidden under its neighbours.
           'focus-visible:z-30',
         ],
@@ -124,7 +125,8 @@ const tabsContentVariants = cva(
         curved:
           '-mt-px min-h-[100px] rounded-xl bg-[hsl(var(--tab-curved-bg))] p-8 text-[hsl(var(--tab-curved-fg))] shadow-lg',
         folder:
-          'relative z-10 -mt-px rounded-xl rounded-tl-none border border-[hsl(var(--tab-folder-active-edge))] bg-[hsl(var(--tab-folder-active-bg))] p-8 text-[hsl(var(--tab-folder-active-fg))] shadow-[0_16px_32px_-16px_rgb(0_0_0/0.3)]',
+          // z-0 keeps the panel behind every tab; inactive tabs redraw its top edge.
+          'relative z-0 -mt-px rounded-xl rounded-tl-none border border-[hsl(var(--tab-folder-active-edge))] bg-[hsl(var(--tab-folder-active-bg))] p-8 text-[hsl(var(--tab-folder-active-fg))] shadow-[0_16px_32px_-16px_rgb(0_0_0/0.3)]',
       },
     },
     defaultVariants: {
