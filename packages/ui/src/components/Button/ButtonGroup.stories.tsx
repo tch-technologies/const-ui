@@ -1,8 +1,7 @@
-import * as React from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 
-import { ButtonGroup } from './ButtonGroup'
 import { Button } from './Button'
+import { ButtonGroup } from './ButtonGroup'
 
 const meta: Meta<typeof ButtonGroup> = {
   title: 'Components/ButtonGroup',

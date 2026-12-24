@@ -20,16 +20,18 @@ export function SiteHeader() {
         <MainNav />
         <div className="site-header-actions">
           <CommandMenu />
-          <Link
-            href="https://github.com/tch-technologies/const-ui"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Button variant="ghost" size="icon" className="h-9 w-9">
-              <Github className="h-4 w-4" />
+          {/* asChild renders one <a> styled as a button, rather than a
+              <button> nested inside a link (two focus stops, invalid HTML). */}
+          <Button asChild variant="ghost" size="icon" className="h-9 w-9">
+            <Link
+              href="https://github.com/tch-technologies/const-ui"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Github className="h-4 w-4" aria-hidden="true" />
               <span className="sr-only">GitHub</span>
-            </Button>
-          </Link>
+            </Link>
+          </Button>
           <Button
             variant="ghost"
             size="icon"

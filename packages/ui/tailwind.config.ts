@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss'
+import animate from 'tailwindcss-animate'
 
 const config: Config = {
   content: ['./src/**/*.{js,ts,jsx,tsx,mdx}'],
@@ -61,7 +62,10 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  // Provides the `animate-in` / `fade-in-0` / `zoom-in-95` / `slide-in-from-*`
+  // utilities that Dialog, Popover, Select and ContextMenu use for their
+  // open/close transitions. Without it those classes compile to nothing.
+  plugins: [animate],
 }
 
 export default config

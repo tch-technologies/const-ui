@@ -432,17 +432,17 @@ function TabsCurvedDemo() {
   return (
     <div className="w-full max-w-lg p-8 rounded-xl bg-secondary">
       <Tabs defaultValue="home" className="w-full" variant="curved">
-        <TabsList className="px-4">
-          <TabsTrigger value="home" className="gap-2">
-            <Home className="h-4 w-4" />
+        <TabsList>
+          <TabsTrigger value="home">
+            <Home />
             Home
           </TabsTrigger>
-          <TabsTrigger value="products" className="gap-2">
-            <Sparkles className="h-4 w-4" />
+          <TabsTrigger value="products">
+            <Sparkles />
             Products
           </TabsTrigger>
-          <TabsTrigger value="about" className="gap-2">
-            <Users className="h-4 w-4" />
+          <TabsTrigger value="about">
+            <Users />
             About
           </TabsTrigger>
         </TabsList>
@@ -460,6 +460,54 @@ function TabsCurvedDemo() {
         </TabsContent>
       </Tabs>
     </div>
+  )
+}
+
+// -- Tabs Folder --
+const folderInput =
+  'h-10 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70'
+
+function TabsFolderDemo() {
+  return (
+    <Tabs defaultValue="book" className="w-full max-w-2xl" variant="folder">
+      <TabsList>
+        <TabsTrigger value="book">Book a flight</TabsTrigger>
+        <TabsTrigger value="checkin">Check-in</TabsTrigger>
+        <TabsTrigger value="status">Flight status</TabsTrigger>
+      </TabsList>
+      <TabsContent value="book">
+        <h3 className="text-xl font-bold mb-1">Book a flight</h3>
+        <p className="text-sm opacity-90">Search and book your next trip.</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-2">
+            <label htmlFor="folder-from" className="text-sm font-medium">
+              From
+            </label>
+            <input id="folder-from" className={folderInput} placeholder="City or airport" />
+          </div>
+          <div className="grid gap-2">
+            <label htmlFor="folder-to" className="text-sm font-medium">
+              To
+            </label>
+            <input id="folder-to" className={folderInput} placeholder="City or airport" />
+          </div>
+        </div>
+      </TabsContent>
+      <TabsContent value="checkin">
+        <h3 className="text-xl font-bold mb-1">Online check-in</h3>
+        <p className="text-sm opacity-90">Check in up to 24 hours before your flight.</p>
+        <div className="mt-6 grid gap-2 sm:max-w-xs">
+          <label htmlFor="folder-booking" className="text-sm font-medium">
+            Booking reference
+          </label>
+          <input id="folder-booking" className={folderInput} placeholder="e.g. X7K9QZ" />
+        </div>
+      </TabsContent>
+      <TabsContent value="status">
+        <h3 className="text-xl font-bold mb-1">Flight status</h3>
+        <p className="text-sm opacity-90">Live departure and arrival times for today’s flights.</p>
+      </TabsContent>
+    </Tabs>
   )
 }
 
@@ -496,6 +544,7 @@ export const previewRegistry: Record<string, React.ComponentType> = {
   'tabs-basic': TabsDemo,
   'tabs-curved': TabsCurvedDemo,
   'tabs-nested': TabsNestedDemo,
+  'tabs-folder': TabsFolderDemo,
   'image-zoom-basic': ImageZoomDemo,
 }
 
@@ -788,17 +837,17 @@ export function TabsCurvedDemo() {
   return (
     <div className="w-full max-w-lg p-8 rounded-xl bg-secondary">
       <Tabs defaultValue="home" className="w-full" variant="curved">
-        <TabsList className="px-4">
-          <TabsTrigger value="home" className="gap-2">
-            <Home className="h-4 w-4" />
+        <TabsList>
+          <TabsTrigger value="home">
+            <Home />
             Home
           </TabsTrigger>
-          <TabsTrigger value="products" className="gap-2">
-            <Sparkles className="h-4 w-4" />
+          <TabsTrigger value="products">
+            <Sparkles />
             Products
           </TabsTrigger>
-          <TabsTrigger value="about" className="gap-2">
-            <Users className="h-4 w-4" />
+          <TabsTrigger value="about">
+            <Users />
             About
           </TabsTrigger>
         </TabsList>
@@ -816,6 +865,48 @@ export function TabsCurvedDemo() {
         </TabsContent>
       </Tabs>
     </div>
+  )
+}`,
+  'tabs-folder': `import { Tabs, TabsContent, TabsList, TabsTrigger } from "@const-ui/react"
+
+const input =
+  "h-10 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+
+export function TabsFolderDemo() {
+  return (
+    <Tabs defaultValue="book" className="w-full max-w-2xl" variant="folder">
+      <TabsList>
+        <TabsTrigger value="book">Book a flight</TabsTrigger>
+        <TabsTrigger value="checkin">Check-in</TabsTrigger>
+        <TabsTrigger value="status">Flight status</TabsTrigger>
+      </TabsList>
+      <TabsContent value="book">
+        <h3 className="text-xl font-bold mb-1">Book a flight</h3>
+        <p className="text-sm opacity-90">Search and book your next trip.</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-2">
+            <label htmlFor="from" className="text-sm font-medium">From</label>
+            <input id="from" className={input} placeholder="City or airport" />
+          </div>
+          <div className="grid gap-2">
+            <label htmlFor="to" className="text-sm font-medium">To</label>
+            <input id="to" className={input} placeholder="City or airport" />
+          </div>
+        </div>
+      </TabsContent>
+      <TabsContent value="checkin">
+        <h3 className="text-xl font-bold mb-1">Online check-in</h3>
+        <p className="text-sm opacity-90">Check in up to 24 hours before your flight.</p>
+        <div className="mt-6 grid gap-2 sm:max-w-xs">
+          <label htmlFor="booking" className="text-sm font-medium">Booking reference</label>
+          <input id="booking" className={input} placeholder="e.g. X7K9QZ" />
+        </div>
+      </TabsContent>
+      <TabsContent value="status">
+        <h3 className="text-xl font-bold mb-1">Flight status</h3>
+        <p className="text-sm opacity-90">Live departure and arrival times for today’s flights.</p>
+      </TabsContent>
+    </Tabs>
   )
 }`,
   'image-zoom-basic': `import { ImageZoom } from "@const-ui/react"

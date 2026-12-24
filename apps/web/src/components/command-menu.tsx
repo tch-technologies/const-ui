@@ -4,7 +4,13 @@ import * as React from 'react'
 import { useRouter } from 'next/navigation'
 import { Search } from 'lucide-react'
 
-import { Dialog, DialogContent, DialogTrigger } from '@const-ui/react'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from '@const-ui/react'
 import {
   Command,
   CommandEmpty,
@@ -51,6 +57,11 @@ export function CommandMenu() {
         </Button>
       </DialogTrigger>
       <DialogContent className="overflow-hidden p-0">
+        {/* Screen readers announce the dialog by its title; Radix warns without one. */}
+        <DialogTitle className="sr-only">Search documentation</DialogTitle>
+        <DialogDescription className="sr-only">
+          Type to filter pages, then press Enter to open one.
+        </DialogDescription>
         <Command className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
           <CommandInput placeholder="Type a command or search..." />
           <CommandList>

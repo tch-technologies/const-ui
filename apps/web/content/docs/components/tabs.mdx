@@ -3,76 +3,51 @@ title: Tabs
 description: A set of layered sections of content - known as tab panels - that are displayed one at a time.
 ---
 
-<ComponentPreview 
-  id="tabs-basic"
-  code={`import { Tabs, TabsContent, TabsList, TabsTrigger } from "@const-ui/react"
-
-export function TabsDemo() {
-  return (
-    <Tabs defaultValue="account" className="w-[400px]">
-      <TabsList className="grid w-full grid-cols-2">
-        <TabsTrigger value="account">Account</TabsTrigger>
-        <TabsTrigger value="password">Password</TabsTrigger>
-      </TabsList>
-      <TabsContent value="account">Manage account stuff.</TabsContent>
-      <TabsContent value="password">Manage password stuff.</TabsContent>
-    </Tabs>
-  )
-}`}
-/>
+<ComponentPreview id="tabs-basic" />
 
 ## Curved Design
 
 Utilize the `curved` variant to create a modern, professional tab set with inverted-radius corners that merge seamlessly into the container below (inspired by browser-tab styling).
 
-<ComponentPreview 
-  id="tabs-curved"
-  code={`import { Tabs, TabsContent, TabsList, TabsTrigger } from "@const-ui/react"
-import { Home, Sparkles, Users } from "lucide-react"
+<ComponentPreview id="tabs-curved" />
 
-export function TabsCurvedDemo() {
-  return (
-    <div className="w-full max-w-lg p-8 rounded-xl bg-secondary">
-      <Tabs defaultValue="home" className="w-full" variant="curved">
-        <TabsList className="px-4">
-          <TabsTrigger value="home" className="gap-2">
-            <Home className="h-4 w-4" />
-            Home
-          </TabsTrigger>
-          <TabsTrigger value="products" className="gap-2">
-            <Sparkles className="h-4 w-4" />
-            Products
-          </TabsTrigger>
-          <TabsTrigger value="about" className="gap-2">
-            <Users className="h-4 w-4" />
-            About
-          </TabsTrigger>
-        </TabsList>
-        <TabsContent value="home">
-          <h3 className="text-xl font-bold mb-2">Home Feed</h3>
-          <p>Seamless curved inverted corner design ready to use.</p>
-        </TabsContent>
-        <TabsContent value="products">
-          <h3 className="text-xl font-bold mb-2">All Products</h3>
-          <p>Viewing catalog grid here.</p>
-        </TabsContent>
-        <TabsContent value="about">
-          <h3 className="text-xl font-bold mb-2">Our Story</h3>
-          <p>Founded in 2026 with a mission to create beauty.</p>
-        </TabsContent>
-      </Tabs>
-    </div>
-  )
-}`}
-/>
+The active tab and its panel share one surface, `--tab-curved-bg`. In dark mode it sits one step lighter than `--muted` and `--secondary`, so the panel stays visible on either. Icons inside a trigger are sized for you.
+
+## Folder Design
+
+The `folder` variant draws overlapping file-folder tabs with a sloped edge. The active tab lifts to the front and runs into a coloured panel. White text on that panel meets WCAG AA (5.9:1) in both themes.
+
+<ComponentPreview id="tabs-folder" />
 
 ## Dependent Multi-Tabs
 
 By nesting a `<Tabs>` component inside the `<TabsContent>` of a parent set, you can cleanly implement multi-level dependent tab structures using purely declarative markup and zero manual React state management.
 
-<ComponentPreview 
-  id="tabs-nested"
-/>
+<ComponentPreview id="tabs-nested" />
+
+## Theming
+
+The `curved` and `folder` variants read these CSS variables. Override them on `:root` and `.dark` (or on any wrapper) to restyle the tabs without touching the component. Colour values are HSL channels, like the other theme tokens.
+
+| Variable | Used for |
+| :--- | :--- |
+| `--tab-curved-bg` | Active curved tab and its panel |
+| `--tab-curved-fg` | Text on that surface |
+| `--tab-corner-radius` | Size of the inverted corners (default `16px`) |
+| `--tab-folder-bg` | Inactive folder tabs |
+| `--tab-folder-hover-bg` | Inactive folder tab on hover |
+| `--tab-folder-fg` | Text on inactive folder tabs |
+| `--tab-folder-active-bg` | Active folder tab and its panel |
+| `--tab-folder-active-fg` | Text on that surface |
+
+```css
+:root {
+  --tab-folder-active-bg: 262 83% 48%;
+}
+.dark {
+  --tab-folder-active-bg: 262 83% 48%;
+}
+```
 
 ## Props
 
@@ -80,6 +55,7 @@ By nesting a `<Tabs>` component inside the `<TabsContent>` of a parent set, you 
 
 | Prop | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
+| `variant` | `"default" \| "underline" \| "curved" \| "folder"` | `"default"` | Style shared by every list, trigger and panel inside. Each part also accepts `variant` to override it. |
 | `defaultValue` | `string` | - | Initial active tab on mount. |
 | `value` | `string` | - | Controlled active tab item. |
 | `onValueChange` | `(value: string) => void` | - | Triggered when selected tab changes. |

@@ -33,6 +33,18 @@
     --ring: 222.2 84% 4.9%;
 
     --radius: 0.5rem;
+
+    /* Tabs, `curved` variant: the active tab and its panel share one surface. */
+    --tab-curved-bg: 222.2 47.4% 11.2%;
+    --tab-curved-fg: 210 40% 98%;
+    --tab-corner-radius: 16px;
+
+    /* Tabs, `folder` variant. Active text on the active surface is 5.9:1. */
+    --tab-folder-bg: 214.3 31.8% 86%;
+    --tab-folder-hover-bg: 214.3 25% 80%;
+    --tab-folder-fg: 215.3 25% 26.7%;
+    --tab-folder-active-bg: 201 96% 32%;
+    --tab-folder-active-fg: 0 0% 100%;
   }
 
   .dark {
@@ -63,6 +75,18 @@
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
     --ring: 212.7 26.8% 83.9%;
+
+    /* One elevation step above --muted / --secondary (17.5% lightness) and well
+       above --background (4.9%), so the curved panel stays distinct on any of
+       them. It used to equal --muted, which made the panel vanish in dark mode. */
+    --tab-curved-bg: 215.3 25% 26.7%;
+    --tab-curved-fg: 210 40% 98%;
+
+    --tab-folder-bg: 215.3 25% 26.7%;
+    --tab-folder-hover-bg: 215.3 22% 32%;
+    --tab-folder-fg: 212.7 26.8% 83.9%;
+    --tab-folder-active-bg: 201 96% 32%;
+    --tab-folder-active-fg: 0 0% 100%;
   }
 }
 
@@ -75,111 +99,116 @@
   }
 }
 
-/* Image Zoom Custom Theme Overrides */
+/* ════════════════════════════════════════════════════════════════
+   Image Zoom theme overrides
+   ════════════════════════════════════════════════════════════════ */
 [data-rmiz-modal-overlay="visible"] {
   background-color: hsl(var(--background) / 0.85) !important;
   backdrop-filter: blur(8px);
 }
 
-[data-rmiz-btn-zoom], 
-[data-rmiz-btn-unzoom] {
-  display: none !important; /* Modernized headless view, uses native image click handles only */
+/* The zoom button is the keyboard path to zooming: the library keeps it
+   visually hidden until it is focused, so it must not be display:none.
+   The `html` prefix outranks the library's own rule without !important. */
+html [data-rmiz-btn-zoom],
+html [data-rmiz-btn-unzoom] {
+  background-color: hsl(var(--background) / 0.9);
+  color: hsl(var(--foreground));
+  box-shadow: 0 0 0 1px hsl(var(--border));
 }
 
-/* ════════════════════════════════════════════════════════════════
-   Tabs Curved Variant Styles
-   ════════════════════════════════════════════════════════════════ */
 @layer components {
-  :root {
-    --tab-curved-bg: 222.2 47.4% 11.2%; /* Base dark navy */
-    --tab-corner-radius: 16px;
-  }
-
-  .dark {
-    --tab-curved-bg: 217.2 32.6% 17.5%;
-  }
-
-  .tabs-trigger-curved {
-    position: relative;
-    background: transparent;
-    border: none;
-    outline: none;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem !important;
-    height: 3rem;
-    color: hsl(var(--foreground) / 0.7);
-    font-weight: 500;
-    font-size: 0.875rem;
-    transition: all 0.2s ease;
-  }
-
-  .tabs-trigger-curved:hover {
-    color: hsl(var(--foreground));
-  }
-
-  .tabs-trigger-curved[data-state="active"] {
-    background: hsl(var(--tab-curved-bg)) !important;
-    color: #ffffff !important; /* Force white for better legibility */
-    border-top-left-radius: var(--tab-corner-radius) !important;
-    border-top-right-radius: var(--tab-corner-radius) !important;
-    z-index: 10;
-  }
-
-  /* Left inverted corner */
-  .tabs-trigger-curved[data-state="active"]::before {
+  /* ══════════════════════════════════════════════════════════════
+     Tabs: `curved` variant
+     Layout and colours live in Tabs.tsx as utilities. This only draws
+     the two concave corners where the active tab meets the panel.
+     ══════════════════════════════════════════════════════════════ */
+  .tabs-trigger-curved[data-state="active"]::before,
+  .tabs-trigger-curved[data-state="active"]::after {
     content: "";
     position: absolute;
     bottom: 0;
-    left: calc(-1 * var(--tab-corner-radius));
     width: var(--tab-corner-radius);
     height: var(--tab-corner-radius);
+    pointer-events: none;
+  }
+
+  .tabs-trigger-curved[data-state="active"]::before {
+    left: calc(-1 * var(--tab-corner-radius));
     background: radial-gradient(
       circle at top left,
       transparent var(--tab-corner-radius),
       hsl(var(--tab-curved-bg)) calc(var(--tab-corner-radius) + 0.5px)
     );
-    pointer-events: none;
   }
 
-  /* Right inverted corner */
   .tabs-trigger-curved[data-state="active"]::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
     right: calc(-1 * var(--tab-corner-radius));
-    width: var(--tab-corner-radius);
-    height: var(--tab-corner-radius);
     background: radial-gradient(
       circle at top right,
       transparent var(--tab-corner-radius),
       hsl(var(--tab-curved-bg)) calc(var(--tab-corner-radius) + 0.5px)
     );
-    pointer-events: none;
   }
 
-  /* Force proper icon alignment */
-  .tabs-trigger-curved svg {
-    width: 1rem;
-    height: 1rem;
-    flex-shrink: 0;
+  /* ══════════════════════════════════════════════════════════════
+     Tabs: `folder` variant
+     Each tab is a body (::before) plus a sloped right edge (::after)
+     that runs down and out, like a file-folder tab. Tabs overlap, and
+     earlier tabs sit above later ones; the active one is raised.
+     ══════════════════════════════════════════════════════════════ */
+  .tabs-trigger-folder::before,
+  .tabs-trigger-folder::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    background-color: hsl(var(--tab-folder-bg));
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.12);
+    transition: background-color 150ms ease;
   }
 
-  /* Content Area Strip */
-  .tabs-content-curved {
-    background: hsl(var(--tab-curved-bg));
-    color: rgba(255, 255, 255, 0.9);
-    margin-top: -0.25rem !important; /* Overlap slightly to cover the hairline gap */
-    border-radius: 12px !important;
-    padding: 2rem !important;
-    min-height: 100px;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  .tabs-trigger-folder::before {
+    left: 0;
+    right: 1.75rem;
+    border-top-left-radius: 0.75rem;
   }
 
-  .tabs-content-curved h3 {
-    color: #ffffff;
+  /* Skewed from its bottom edge, so the bottom stays flush with the panel
+     while the top leans back over the body. */
+  .tabs-trigger-folder::after {
+    right: 0;
+    width: 2.25rem;
+    border-top-right-radius: 0.75rem;
+    transform: skewX(25deg);
+    transform-origin: bottom right;
+  }
+
+  .tabs-trigger-folder:hover::before,
+  .tabs-trigger-folder:hover::after {
+    background-color: hsl(var(--tab-folder-hover-bg));
+  }
+
+  .tabs-trigger-folder[data-state="active"]::before,
+  .tabs-trigger-folder[data-state="active"]::after {
+    background-color: hsl(var(--tab-folder-active-bg));
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.2);
+  }
+
+  .tabs-trigger-folder:nth-child(1) { z-index: 9; }
+  .tabs-trigger-folder:nth-child(2) { z-index: 8; }
+  .tabs-trigger-folder:nth-child(3) { z-index: 7; }
+  .tabs-trigger-folder:nth-child(4) { z-index: 6; }
+  .tabs-trigger-folder:nth-child(5) { z-index: 5; }
+  .tabs-trigger-folder:nth-child(6) { z-index: 4; }
+  .tabs-trigger-folder:nth-child(7) { z-index: 3; }
+  .tabs-trigger-folder:nth-child(8) { z-index: 2; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tabs-trigger-folder::before,
+    .tabs-trigger-folder::after {
+      transition: none;
+    }
   }
 }

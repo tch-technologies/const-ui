@@ -1,5 +1,5 @@
-import * as React from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
+import * as React from 'react'
 
 import { Progress } from './Progress'
 
@@ -13,7 +13,7 @@ export default meta
 type Story = StoryObj<typeof Progress>
 
 export const Bar: Story = {
-  render: () => {
+  render: function Render() {
     const [progress, setProgress] = React.useState(13)
 
     React.useEffect(() => {
@@ -26,7 +26,7 @@ export const Bar: Story = {
 }
 
 export const Circle: Story = {
-  render: () => {
+  render: function Render() {
     const [progress, setProgress] = React.useState(13)
 
     React.useEffect(() => {
@@ -39,7 +39,7 @@ export const Circle: Story = {
 }
 
 export const Box: Story = {
-  render: () => {
+  render: function Render() {
     const [progress, setProgress] = React.useState(13)
 
     React.useEffect(() => {

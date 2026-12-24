@@ -1,4 +1,3 @@
-import * as React from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 
 import { Switch } from './Switch'
@@ -25,7 +24,9 @@ export const Disabled: Story = {
   render: () => (
     <div className="flex items-center space-x-2">
       <Switch id="airplane-mode" disabled />
-      <label htmlFor="airplane-mode" className="text-muted-foreground">Airplane Mode</label>
+      <label htmlFor="airplane-mode" className="text-muted-foreground">
+        Airplane Mode
+      </label>
     </div>
   ),
 }

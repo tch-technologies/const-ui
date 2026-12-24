@@ -1,4 +1,3 @@
-import * as React from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from './Accordion'
@@ -17,9 +16,7 @@ export const Default: Story = {
     <Accordion type="single" collapsible className="w-full max-w-lg">
       <AccordionItem value="item-1">
         <AccordionTrigger>Is it accessible?</AccordionTrigger>
-        <AccordionContent>
-          Yes. It adheres to the WAI-ARIA design pattern.
-        </AccordionContent>
+        <AccordionContent>Yes. It adheres to the WAI-ARIA design pattern.</AccordionContent>
       </AccordionItem>
       <AccordionItem value="item-2">
         <AccordionTrigger>Is it styled?</AccordionTrigger>
@@ -42,15 +39,11 @@ export const Multiple: Story = {
     <Accordion type="multiple" className="w-full max-w-lg">
       <AccordionItem value="item-1">
         <AccordionTrigger>Can I open multiple?</AccordionTrigger>
-        <AccordionContent>
-          Yes, by setting the `type` prop to `"multiple"`.
-        </AccordionContent>
+        <AccordionContent>Yes, by setting the `type` prop to “multiple”.</AccordionContent>
       </AccordionItem>
       <AccordionItem value="item-2">
         <AccordionTrigger>Will they stay open?</AccordionTrigger>
-        <AccordionContent>
-          Yes, they will remain open until you click them again.
-        </AccordionContent>
+        <AccordionContent>Yes, they will remain open until you click them again.</AccordionContent>
       </AccordionItem>
     </Accordion>
   ),

@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import * as React from 'react'
 import { describe, expect, it } from 'vitest'
 
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from './Accordion'
@@ -8,14 +7,14 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from './
 describe('Accordion Component', () => {
   it('renders and expands correctly', async () => {
     const user = userEvent.setup()
-    
+
     render(
       <Accordion type="single" collapsible>
         <AccordionItem value="item-1">
           <AccordionTrigger>Trigger 1</AccordionTrigger>
           <AccordionContent>Content 1</AccordionContent>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     )
 
     const trigger = screen.getByText('Trigger 1')

@@ -42,3 +42,33 @@ describe('Button', () => {
     expect(onClick).toHaveBeenCalledTimes(1)
   })
 })
+
+describe('Button asChild', () => {
+  test('renders the child element in place of a button', () => {
+    render(
+      <Button asChild>
+        <a href="/docs">Docs</a>
+      </Button>,
+    )
+    const link = screen.getByRole('link', { name: 'Docs' })
+    expect(link.tagName).toBe('A')
+    expect(link.className).toContain('bg-primary')
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  })
+
+  test('keeps icons inside the child element', () => {
+    render(
+      <Button asChild leftIcon={<svg data-testid="left" />} rightIcon={<svg data-testid="right" />}>
+        <a href="/docs">Docs</a>
+      </Button>,
+    )
+    const link = screen.getByRole('link', { name: 'Docs' })
+    expect(link).toContainElement(screen.getByTestId('left'))
+    expect(link).toContainElement(screen.getByTestId('right'))
+  })
+
+  test('marks a loading button busy', () => {
+    render(<Button isLoading>Save</Button>)
+    expect(screen.getByRole('button')).toHaveAttribute('aria-busy', 'true')
+  })
+})

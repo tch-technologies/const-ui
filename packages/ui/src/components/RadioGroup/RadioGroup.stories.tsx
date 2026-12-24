@@ -1,9 +1,10 @@
-import * as React from 'react'
-import type { Meta, StoryObj } from '@storybook/react'
 import * as RadioGroupPrimitive from '@radix-ui/react-radio-group'
+import type { Meta, StoryObj } from '@storybook/react'
+import * as React from 'react'
+
+import { Button } from '../Button'
 
 import { RadioGroup, RadioGroupItem } from './RadioGroup'
-import { Button } from '../Button'
 
 const meta: Meta<typeof RadioGroup> = {
   title: 'Components/RadioGroup',
@@ -19,22 +20,28 @@ export const Default: Story = {
     <RadioGroup defaultValue="comfortable">
       <div className="flex items-center space-x-2">
         <RadioGroupItem value="default" id="r1" />
-        <label htmlFor="r1" className="text-sm">Default</label>
+        <label htmlFor="r1" className="text-sm">
+          Default
+        </label>
       </div>
       <div className="flex items-center space-x-2">
         <RadioGroupItem value="comfortable" id="r2" />
-        <label htmlFor="r2" className="text-sm">Comfortable</label>
+        <label htmlFor="r2" className="text-sm">
+          Comfortable
+        </label>
       </div>
       <div className="flex items-center space-x-2">
         <RadioGroupItem value="compact" id="r3" />
-        <label htmlFor="r3" className="text-sm">Compact</label>
+        <label htmlFor="r3" className="text-sm">
+          Compact
+        </label>
       </div>
     </RadioGroup>
   ),
 }
 
 export const ButtonStyle: Story = {
-  render: () => {
+  render: function Render() {
     const [value, setValue] = React.useState('cpu')
     return (
       <RadioGroup value={value} onValueChange={setValue} className="flex gap-4">

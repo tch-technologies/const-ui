@@ -268,38 +268,42 @@
 
 /*
    PROSE CONTENT
+   Element rules skip live component previews (:not(.component-preview *)).
+   These rules are unlayered, so they would otherwise beat the demos' own
+   Tailwind classes and make components look different here than in an app
+   (e.g. a 2rem top margin on every heading inside a tab panel).
 */
 .prose-content { word-break: normal; overflow-wrap: break-word; hyphens: none; }
 .prose-content > * + * { margin-top: 1.25rem; }
-.prose-content h1 {
+.prose-content h1:not(.component-preview *) {
   font-size: 2rem; font-weight: 700; line-height: 1.2;
 }
-.prose-content h2 {
+.prose-content h2:not(.component-preview *) {
   font-size: 1.375rem; font-weight: 600; line-height: 1.3;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid hsl(var(--border));
   margin-top: 2.5rem;
 }
-.prose-content h3 {
+.prose-content h3:not(.component-preview *) {
   font-size: 1.125rem; font-weight: 600; margin-top: 2rem;
 }
-.prose-content p {
+.prose-content p:not(.component-preview *) {
   line-height: 1.8;
 }
-.prose-content ul,
-.prose-content ol {
+.prose-content ul:not(.component-preview *),
+.prose-content ol:not(.component-preview *) {
   padding-left: 1.5rem;
   line-height: 1.8;
 }
-.prose-content li + li { margin-top: 0.25rem; }
-.prose-content a { color: hsl(var(--primary)); text-underline-offset: 3px; }
-.prose-content a:hover { opacity: 0.8; }
-.prose-content hr {
+.prose-content li + li:not(.component-preview *) { margin-top: 0.25rem; }
+.prose-content a:not(.component-preview *) { color: hsl(var(--primary)); text-underline-offset: 3px; }
+.prose-content a:not(.component-preview *):hover { opacity: 0.8; }
+.prose-content hr:not(.component-preview *) {
   border: none;
   border-top: 1px solid hsl(var(--border));
   margin: 2rem 0;
 }
-.prose-content blockquote {
+.prose-content blockquote:not(.component-preview *) {
   border-left: 3px solid hsl(var(--primary));
   padding-left: 1rem;
   color: hsl(var(--muted-foreground));

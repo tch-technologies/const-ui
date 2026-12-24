@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import * as React from 'react'
 import { describe, expect, it } from 'vitest'
 
 import { RadioGroup, RadioGroupItem } from './RadioGroup'
@@ -8,12 +7,12 @@ import { RadioGroup, RadioGroupItem } from './RadioGroup'
 describe('RadioGroup Component', () => {
   it('renders and selects options correctly', async () => {
     const user = userEvent.setup()
-    
+
     render(
       <RadioGroup defaultValue="opt1">
         <RadioGroupItem value="opt1" data-testid="radio-1" />
         <RadioGroupItem value="opt2" data-testid="radio-2" />
-      </RadioGroup>
+      </RadioGroup>,
     )
 
     const radio1 = screen.getByTestId('radio-1')

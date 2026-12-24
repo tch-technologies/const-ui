@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import * as React from 'react'
 import { describe, expect, it } from 'vitest'
 
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from './Select'
@@ -8,7 +7,7 @@ import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '.
 describe('Select Component', () => {
   it('opens and selects an option', async () => {
     const user = userEvent.setup()
-    
+
     render(
       <Select>
         <SelectTrigger data-testid="trigger">
@@ -17,7 +16,7 @@ describe('Select Component', () => {
         <SelectContent>
           <SelectItem value="opt1">Option 1</SelectItem>
         </SelectContent>
-      </Select>
+      </Select>,
     )
 
     const trigger = screen.getByTestId('trigger')

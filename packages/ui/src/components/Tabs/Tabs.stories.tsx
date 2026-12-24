@@ -1,5 +1,5 @@
-import * as React from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
+import { Home, Sparkles, Users } from 'lucide-react'
 
 import { Tabs, TabsList, TabsTrigger, TabsContent } from './Tabs'
 
@@ -54,30 +54,97 @@ export const CurvedVariant: Story = {
   render: () => (
     <div className="bg-muted p-8 rounded-xl w-[500px]">
       <Tabs variant="curved" defaultValue="home">
-        <TabsList className="px-4">
-          <TabsTrigger value="home">Home</TabsTrigger>
-          <TabsTrigger value="products">Products</TabsTrigger>
-          <TabsTrigger value="about">About</TabsTrigger>
+        <TabsList>
+          <TabsTrigger value="home">
+            <Home />
+            Home
+          </TabsTrigger>
+          <TabsTrigger value="products">
+            <Sparkles />
+            Products
+          </TabsTrigger>
+          <TabsTrigger value="about">
+            <Users />
+            About
+          </TabsTrigger>
         </TabsList>
         <TabsContent value="home">
-          <div className="p-4">
-            <h3 className="text-xl font-bold mb-2">Home Feed</h3>
-            <p className="text-sm">Seamless curved inverted corner design ready to use.</p>
-          </div>
+          <h3 className="text-xl font-bold mb-2">Home Feed</h3>
+          <p className="text-sm">Seamless curved inverted corner design ready to use.</p>
         </TabsContent>
         <TabsContent value="products">
-          <div className="p-4">
-            <h3 className="text-xl font-bold mb-2">All Products</h3>
-            <p className="text-sm">Viewing catalog grid here.</p>
-          </div>
+          <h3 className="text-xl font-bold mb-2">All Products</h3>
+          <p className="text-sm">Viewing catalog grid here.</p>
         </TabsContent>
         <TabsContent value="about">
-          <div className="p-4">
-            <h3 className="text-xl font-bold mb-2">Our Story</h3>
-            <p className="text-sm">Founded in 2026 with a mission to create beauty.</p>
-          </div>
+          <h3 className="text-xl font-bold mb-2">Our Story</h3>
+          <p className="text-sm">Founded in 2026 with a mission to create beauty.</p>
         </TabsContent>
       </Tabs>
+    </div>
+  ),
+}
+
+export const FolderVariant: Story = {
+  render: () => (
+    <div className="w-[600px]">
+      <Tabs variant="folder" defaultValue="book">
+        <TabsList>
+          <TabsTrigger value="book">Book a flight</TabsTrigger>
+          <TabsTrigger value="checkin">Check-in</TabsTrigger>
+          <TabsTrigger value="status">Flight status</TabsTrigger>
+        </TabsList>
+        <TabsContent value="book">
+          <h3 className="text-xl font-bold mb-2">Book a flight</h3>
+          <p className="text-sm opacity-90">Search and book your next trip.</p>
+        </TabsContent>
+        <TabsContent value="checkin">
+          <h3 className="text-xl font-bold mb-2">Online check-in</h3>
+          <p className="text-sm opacity-90">Check in up to 24 hours before your flight.</p>
+        </TabsContent>
+        <TabsContent value="status">
+          <h3 className="text-xl font-bold mb-2">Flight status</h3>
+          <p className="text-sm opacity-90">Live departure and arrival times.</p>
+        </TabsContent>
+      </Tabs>
+    </div>
+  ),
+}
+
+/**
+ * Every variant on each surface it is likely to sit on. Switch the theme to
+ * dark: the active tab and its panel must stay distinct from every container.
+ */
+export const OnEverySurface: Story = {
+  render: () => (
+    <div className="grid gap-6">
+      {(['bg-background border', 'bg-muted', 'bg-secondary', 'bg-card border'] as const).map(
+        (surface) => (
+          <div key={surface} className={`${surface} rounded-xl p-6 w-[560px]`}>
+            <p className="text-xs text-muted-foreground mb-3 font-mono">{surface}</p>
+            <div className="grid gap-6">
+              <Tabs variant="curved" defaultValue="a">
+                <TabsList>
+                  <TabsTrigger value="a">Curved</TabsTrigger>
+                  <TabsTrigger value="b">Second</TabsTrigger>
+                </TabsList>
+                <TabsContent value="a">Curved panel</TabsContent>
+                <TabsContent value="b">Second panel</TabsContent>
+              </Tabs>
+              <Tabs variant="folder" defaultValue="b">
+                <TabsList>
+                  <TabsTrigger value="a">Folder</TabsTrigger>
+                  <TabsTrigger value="b">Second</TabsTrigger>
+                  <TabsTrigger value="c">Third</TabsTrigger>
+                </TabsList>
+                <TabsContent value="a">Folder panel</TabsContent>
+                <TabsContent value="b">Second panel</TabsContent>
+                <TabsContent value="c">Third panel</TabsContent>
+              </Tabs>
+            </div>
+          </div>
+        ),
+      )}
     </div>
   ),
 }

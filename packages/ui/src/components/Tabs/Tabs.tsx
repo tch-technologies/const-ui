@@ -1,8 +1,8 @@
 'use client'
 
-import * as React from 'react'
 import * as TabsPrimitive from '@radix-ui/react-tabs'
 import { cva, type VariantProps } from 'class-variance-authority'
+import * as React from 'react'
 
 import { cn } from '../../utils/cn'
 
@@ -10,14 +10,24 @@ type TabsVariant = VariantProps<typeof tabsListVariants>['variant']
 
 const TabsContext = React.createContext<{ variant?: TabsVariant }>({})
 
-const Tabs = React.forwardRef<
-  React.ElementRef<typeof TabsPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root> & { variant?: TabsVariant }
->(({ variant, ...props }, ref) => (
-  <TabsContext.Provider value={{ variant }}>
-    <TabsPrimitive.Root ref={ref} {...props} />
-  </TabsContext.Provider>
-))
+export interface TabsProps extends React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root> {
+  /**
+   * Visual style shared by every `TabsList`, `TabsTrigger` and `TabsContent`
+   * inside. Each of them can still override it with its own `variant`.
+   */
+  variant?: TabsVariant
+}
+
+const Tabs = React.forwardRef<React.ElementRef<typeof TabsPrimitive.Root>, TabsProps>(
+  ({ variant, ...props }, ref) => {
+    const context = React.useMemo(() => ({ variant }), [variant])
+    return (
+      <TabsContext.Provider value={context}>
+        <TabsPrimitive.Root ref={ref} {...props} />
+      </TabsContext.Provider>
+    )
+  },
+)
 Tabs.displayName = TabsPrimitive.Root.displayName
 
 const tabsListVariants = cva(
@@ -25,9 +35,13 @@ const tabsListVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-muted',
-        underline: 'bg-transparent border-b rounded-none p-0 w-full justify-start',
-        curved: 'bg-transparent p-0 w-full justify-start gap-0 border-b-0 items-end',
+        default: '',
+        underline: 'w-full justify-start rounded-none border-b bg-transparent p-0',
+        // The side padding keeps the concave corners of an active first or last
+        // tab on the panel's flat edge instead of hanging past its rounded corner.
+        curved:
+          'w-full items-end justify-start gap-0 rounded-none bg-transparent p-0 px-[calc(var(--tab-corner-radius)+0.75rem)]',
+        folder: 'w-full items-end justify-start gap-0 rounded-none bg-transparent p-0',
       },
     },
     defaultVariants: {
@@ -52,15 +66,25 @@ const TabsList = React.forwardRef<
 TabsList.displayName = TabsPrimitive.List.displayName
 
 const tabsTriggerVariants = cva(
-  'inline-flex items-center justify-center whitespace-nowrap px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center whitespace-nowrap px-3 py-1.5 text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
         default:
-          'rounded-md data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm',
+          'rounded-md hover:text-foreground data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm',
         underline:
-          'border-b-2 border-transparent px-4 py-2 data-[state=active]:border-primary data-[state=active]:text-foreground rounded-none bg-transparent',
-        curved: 'px-6 py-3 rounded-none bg-transparent relative tabs-trigger-curved',
+          '-mb-px rounded-none border-b-2 border-transparent bg-transparent px-4 py-2 hover:text-foreground data-[state=active]:border-primary data-[state=active]:text-foreground',
+        curved: [
+          'tabs-trigger-curved relative h-12 gap-2 rounded-b-none rounded-t-[var(--tab-corner-radius)] bg-transparent px-6 py-0 [&_svg]:size-4 [&_svg]:shrink-0',
+          'text-foreground/70 hover:text-foreground',
+          'data-[state=active]:z-10 data-[state=active]:bg-[hsl(var(--tab-curved-bg))] data-[state=active]:text-[hsl(var(--tab-curved-fg))]',
+        ],
+        folder: [
+          'tabs-trigger-folder relative isolate -mr-5 h-14 gap-2 rounded-b-none rounded-t-xl bg-transparent py-0 pl-6 pr-10 font-semibold last:mr-0 [&_svg]:size-4 [&_svg]:shrink-0',
+          'text-[hsl(var(--tab-folder-fg))] data-[state=active]:z-20 data-[state=active]:text-[hsl(var(--tab-folder-active-fg))]',
+          // Raise a focused tab so its ring is not hidden under its neighbours.
+          'focus-visible:z-30',
+        ],
       },
     },
     defaultVariants: {
@@ -92,7 +116,11 @@ const tabsContentVariants = cva(
       variant: {
         default: '',
         underline: '',
-        curved: 'tabs-content-curved',
+        // -mt-px tucks the panel under the tab so no hairline shows between them.
+        curved:
+          '-mt-px min-h-[100px] rounded-xl bg-[hsl(var(--tab-curved-bg))] p-8 text-[hsl(var(--tab-curved-fg))] shadow-lg',
+        folder:
+          'relative z-10 -mt-px rounded-xl rounded-tl-none bg-[hsl(var(--tab-folder-active-bg))] p-8 text-[hsl(var(--tab-folder-active-fg))] shadow-[0_16px_32px_-16px_rgb(0_0_0/0.3)]',
       },
     },
     defaultVariants: {

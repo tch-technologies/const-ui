@@ -1,6 +1,6 @@
-import * as React from 'react'
 import * as ProgressPrimitive from '@radix-ui/react-progress'
 import { cva, type VariantProps } from 'class-variance-authority'
+import * as React from 'react'
 
 import { cn } from '../../utils/cn'
 
@@ -18,7 +18,8 @@ const progressVariants = cva('', {
 })
 
 export interface ProgressProps
-  extends React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root>,
+  extends
+    React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root>,
     VariantProps<typeof progressVariants> {
   indicatorClassName?: string
   circleSize?: number
@@ -26,38 +27,47 @@ export interface ProgressProps
   boxCount?: number
 }
 
-const Progress = React.forwardRef<
-  React.ElementRef<typeof ProgressPrimitive.Root>,
-  ProgressProps
->(
+const Progress = React.forwardRef<React.ElementRef<typeof ProgressPrimitive.Root>, ProgressProps>(
   (
     {
       className,
       value,
+      max = 100,
       variant = 'bar',
       indicatorClassName,
       circleSize = 64,
       circleStrokeWidth = 8,
       boxCount = 10,
+      style,
       ...props
     },
-    ref
+    ref,
   ) => {
-    const progressValue = value || 0
+    // Radix reads `value` and `max` to set aria-valuenow / aria-valuemax and
+    // data-state, so both must reach the Root. Out-of-range values are clamped
+    // (Radix treats them as indeterminate and the bar would overflow).
+    const safeMax = max > 0 ? max : 100
+    const clamped = value == null ? null : Math.min(Math.max(value, 0), safeMax)
+    const percent = clamped == null ? 0 : (clamped / safeMax) * 100
+    const rootProps = { ref, value: clamped, max: safeMax, ...props }
 
     if (variant === 'circle') {
       const radius = (circleSize - circleStrokeWidth) / 2
       const circumference = radius * 2 * Math.PI
-      const offset = circumference - (progressValue / 100) * circumference
+      const offset = circumference - (percent / 100) * circumference
 
       return (
         <ProgressPrimitive.Root
-          ref={ref}
+          {...rootProps}
           className={cn(progressVariants({ variant }), className)}
-          {...props}
-          style={{ width: circleSize, height: circleSize }}
+          style={{ width: circleSize, height: circleSize, ...style }}
         >
-          <svg width={circleSize} height={circleSize} className="rotate-[-90deg]">
+          <svg
+            width={circleSize}
+            height={circleSize}
+            className="rotate-[-90deg]"
+            aria-hidden="true"
+          >
             <circle
               className="stroke-secondary"
               strokeWidth={circleStrokeWidth}
@@ -67,7 +77,10 @@ const Progress = React.forwardRef<
               cy={circleSize / 2}
             />
             <circle
-              className={cn('stroke-primary transition-all duration-500 ease-in-out', indicatorClassName)}
+              className={cn(
+                'stroke-primary transition-all duration-500 ease-in-out motion-reduce:transition-none',
+                indicatorClassName,
+              )}
               strokeWidth={circleStrokeWidth}
               strokeDasharray={circumference}
               strokeDashoffset={offset}
@@ -83,21 +96,22 @@ const Progress = React.forwardRef<
     }
 
     if (variant === 'box') {
-      const filledBoxes = Math.round((progressValue / 100) * boxCount)
+      const filledBoxes = Math.round((percent / 100) * boxCount)
 
       return (
         <ProgressPrimitive.Root
-          ref={ref}
+          {...rootProps}
           className={cn(progressVariants({ variant }), className)}
-          {...props}
+          {...(style && { style })}
         >
           {Array.from({ length: boxCount }).map((_, i) => (
             <div
               key={i}
+              aria-hidden="true"
               className={cn(
-                'h-4 flex-1 rounded-sm transition-all duration-300',
+                'h-4 flex-1 rounded-sm transition-colors duration-300 motion-reduce:transition-none',
                 i < filledBoxes ? 'bg-primary' : 'bg-secondary',
-                indicatorClassName && i < filledBoxes ? indicatorClassName : ''
+                indicatorClassName && i < filledBoxes ? indicatorClassName : '',
               )}
             />
           ))}
@@ -108,20 +122,20 @@ const Progress = React.forwardRef<
     // Default bar variant
     return (
       <ProgressPrimitive.Root
-        ref={ref}
+        {...rootProps}
         className={cn(progressVariants({ variant }), className)}
-        {...props}
+        {...(style && { style })}
       >
         <ProgressPrimitive.Indicator
           className={cn(
-            'h-full w-full flex-1 bg-primary transition-all',
-            indicatorClassName
+            'h-full w-full flex-1 bg-primary transition-transform motion-reduce:transition-none',
+            indicatorClassName,
           )}
-          style={{ transform: `translateX(-${100 - progressValue}%)` }}
+          style={{ transform: `translateX(-${100 - percent}%)` }}
         />
       </ProgressPrimitive.Root>
     )
-  }
+  },
 )
 Progress.displayName = ProgressPrimitive.Root.displayName
 

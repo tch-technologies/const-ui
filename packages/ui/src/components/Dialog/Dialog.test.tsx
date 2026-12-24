@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import * as React from 'react'
 import { describe, expect, it } from 'vitest'
 
 import { Dialog, DialogTrigger, DialogContent, DialogTitle } from './Dialog'
@@ -8,14 +7,14 @@ import { Dialog, DialogTrigger, DialogContent, DialogTitle } from './Dialog'
 describe('Dialog Component', () => {
   it('opens and closes correctly', async () => {
     const user = userEvent.setup()
-    
+
     render(
       <Dialog>
         <DialogTrigger data-testid="trigger">Open</DialogTrigger>
         <DialogContent>
           <DialogTitle>Modal Title</DialogTitle>
         </DialogContent>
-      </Dialog>
+      </Dialog>,
     )
 
     // Trigger should be there
@@ -27,7 +26,7 @@ describe('Dialog Component', () => {
 
     // Click to open
     await user.click(trigger)
-    
+
     // Title should be visible
     expect(screen.getByText('Modal Title')).toBeInTheDocument()
   })

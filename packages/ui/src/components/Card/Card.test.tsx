@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react'
-import * as React from 'react'
 import { describe, expect, it } from 'vitest'
 
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from './Card'
@@ -14,7 +13,7 @@ describe('Card Component', () => {
         </CardHeader>
         <CardContent>Content</CardContent>
         <CardFooter>Footer</CardFooter>
-      </Card>
+      </Card>,
     )
 
     expect(screen.getByTestId('card')).toBeInTheDocument()

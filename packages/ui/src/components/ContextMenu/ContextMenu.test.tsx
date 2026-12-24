@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import * as React from 'react'
 import { describe, expect, it } from 'vitest'
 
 import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem } from './ContextMenu'
@@ -8,14 +7,14 @@ import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem } 
 describe('ContextMenu Component', () => {
   it('renders trigger and shows content on right click', async () => {
     const user = userEvent.setup()
-    
+
     render(
       <ContextMenu>
         <ContextMenuTrigger data-testid="trigger">Right Click Me</ContextMenuTrigger>
         <ContextMenuContent>
           <ContextMenuItem>Item 1</ContextMenuItem>
         </ContextMenuContent>
-      </ContextMenu>
+      </ContextMenu>,
     )
 
     const trigger = screen.getByTestId('trigger')
